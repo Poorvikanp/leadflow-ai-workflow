@@ -2,20 +2,15 @@ services:
   - type: web
     name: leadflow
     runtime: python
-    plan: 0.5c-512mb
-    numInstances: 1
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
-    disk:
-      name: leadflow-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
       - key: DB_PATH
-        value: /var/data/leadflow.db
+        value: /tmp/leadflow.db
       - key: LLM_PROVIDER
         value: mock
       - key: WEBHOOK_SECRET
