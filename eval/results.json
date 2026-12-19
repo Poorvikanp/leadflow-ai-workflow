@@ -118,18 +118,18 @@
       },
       "Warm": {
         "Hot": 0,
-        "Warm": 14,
-        "Cold": 2,
+        "Warm": 12,
+        "Cold": 0,
         "Unclassified": 0
       },
       "Cold": {
         "Hot": 0,
         "Warm": 0,
-        "Cold": 6,
+        "Cold": 10,
         "Unclassified": 0
       }
     },
-    "accuracy": 0.935,
+    "accuracy": 1.0,
     "per_class": {
       "Hot": {
         "precision": 1.0,
@@ -138,13 +138,13 @@
       },
       "Warm": {
         "precision": 1.0,
-        "recall": 0.875,
-        "f1": 0.933
+        "recall": 1.0,
+        "f1": 1.0
       },
       "Cold": {
-        "precision": 0.75,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.857
+        "f1": 1.0
       }
     },
     "hot_recall": 1.0,
@@ -204,50 +204,25 @@
       },
       "Warm": {
         "false_positives": [],
-        "false_negatives": [
-          "A01",
-          "A04"
-        ]
+        "false_negatives": []
       },
       "Cold": {
-        "false_positives": [
-          "A01",
-          "A04"
-        ],
+        "false_positives": [],
         "false_negatives": []
       }
     },
-    "mean_latency_ms": 98.4,
-    "max_latency_ms": 203.29,
+    "mean_latency_ms": 76.04,
+    "max_latency_ms": 149.32,
     "estimated_cost_per_lead": null,
     "cost_note": "Not measured: provider token-usage telemetry and a pinned pricing schedule are not implemented.",
-    "misclassified_cases": [
-      {
-        "id": "A01",
-        "expected": "Warm",
-        "predicted": "Cold",
-        "confidence": 0.39,
-        "reason": "Cold: very_short_message",
-        "outcome": "handed_over",
-        "message": "hi"
-      },
-      {
-        "id": "A04",
-        "expected": "Warm",
-        "predicted": "Cold",
-        "confidence": 0.39,
-        "reason": "Cold: very_short_message",
-        "outcome": "handed_over",
-        "message": "\ud83d\udc4b\ud83d\ude42"
-      }
-    ],
+    "misclassified_cases": [],
     "cases": {
       "H01": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-ddd316be27",
+        "lead_id": "L-ed8c62a115",
         "label": "Hot",
         "confidence": 0.88,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, organisation_language",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
@@ -255,7 +230,8 @@
           "urgent_timeline",
           "decision_maker",
           "company_known",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I'm the CTO at Northstar Logistics in Bengaluru. We need an AI chatbot integrated with Salesforce, budget \u20b98 lakh, and w",
@@ -268,17 +244,18 @@
       },
       "H02": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-42b48f0f9a",
+        "lead_id": "L-397609b28c",
         "label": "Hot",
         "confidence": 0.74,
-        "reason": "Hot: clear_need, budget_stated, timeline_stated, decision_maker, organisation_language",
+        "reason": "Hot: clear_need, budget_stated, timeline_stated, decision_maker, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "timeline_stated",
           "decision_maker",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I'm the founder of a retail company. Need an ecommerce app, budget around 12 lakh, launch in 2 weeks.",
@@ -291,16 +268,17 @@
       },
       "H03": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-c10cc75074",
+        "lead_id": "L-0c1dded7cf",
         "label": "Hot",
         "confidence": 0.74,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "urgent_timeline",
-          "decision_maker"
+          "decision_maker",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "As the CEO of a clinic group, I need a patient booking portal and CRM integration. Budget is \u20b95 lakh; project should beg",
@@ -313,17 +291,18 @@
       },
       "H04": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-0e74d5a560",
+        "lead_id": "L-a8be8d592c",
         "label": "Hot",
         "confidence": 0.81,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, organisation_language",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "urgent_timeline",
           "decision_maker",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I own a manufacturing firm in Pune. We need ERP automation, budget 20 lakh, urgent start within 10 days.",
@@ -336,10 +315,10 @@
       },
       "H05": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-c09d67acc9",
+        "lead_id": "L-c4b6fe729b",
         "label": "Hot",
         "confidence": 0.88,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, organisation_language",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
@@ -347,7 +326,8 @@
           "urgent_timeline",
           "decision_maker",
           "company_known",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I'm the product director at FinEdge. We need an AI workflow platform with API integration. \u20b915 lakh approved and kickoff",
@@ -360,17 +340,18 @@
       },
       "H06": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-8f562952fd",
+        "lead_id": "L-a0cff3c734",
         "label": "Hot",
         "confidence": 0.81,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, organisation_language",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "urgent_timeline",
           "decision_maker",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "Founder here. Our company needs a customer support chatbot and dashboard, budget 6 lakhs, start within 2 weeks.",
@@ -383,7 +364,7 @@
       },
       "W01": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-bb146d6d3f",
+        "lead_id": "L-d3f7a22c15",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, organisation_language, engagement_intent",
@@ -404,16 +385,15 @@
       },
       "W02": {
         "outcome": "sent:warm_followup",
-        "lead_id": "L-ddfaf6a581",
+        "lead_id": "L-3951a04ec6",
         "label": "Warm",
-        "confidence": 0.6,
-        "reason": "Warm: clear_need, timeline_stated, organisation_language, engagement_intent",
+        "confidence": 0.67,
+        "reason": "Warm: clear_need, timeline_stated, organisation_language",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "timeline_stated",
-          "organisation_language",
-          "engagement_intent"
+          "organisation_language"
         ],
         "extracted": {
           "need": "Our clinic is exploring a patient appointment app. We may do it next quarter but need to understand options.",
@@ -426,15 +406,16 @@
       },
       "W03": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-0690832508",
+        "lead_id": "L-f742ea3ff7",
         "label": "Warm",
         "confidence": 0.67,
-        "reason": "Warm: clear_need, organisation_language, engagement_intent",
+        "reason": "Warm: clear_need, organisation_language, engagement_intent, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language",
-          "engagement_intent"
+          "engagement_intent",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "Looking for CRM integration for a small sales team. We are comparing vendors and have no fixed timeline.",
@@ -447,7 +428,7 @@
       },
       "W04": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-f9b1a7e2de",
+        "lead_id": "L-e7f079807a",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, organisation_language, engagement_intent",
@@ -468,14 +449,15 @@
       },
       "W05": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-3a04505778",
+        "lead_id": "L-2fe4e669ea",
         "label": "Warm",
         "confidence": 0.6,
-        "reason": "Warm: clear_need, organisation_language",
+        "reason": "Warm: clear_need, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "We need to automate invoice processing. Can you explain what information you need to provide an estimate?",
@@ -488,15 +470,16 @@
       },
       "W06": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-753598cb09",
+        "lead_id": "L-00660cfb0d",
         "label": "Warm",
         "confidence": 0.67,
-        "reason": "Warm: clear_need, organisation_language, engagement_intent",
+        "reason": "Warm: clear_need, organisation_language, engagement_intent, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language",
-          "engagement_intent"
+          "engagement_intent",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "Our team wants a mobile app. We are interested, but the scope and launch date are still being discussed.",
@@ -509,7 +492,7 @@
       },
       "C01": {
         "outcome": "parked",
-        "lead_id": "L-cc773ba7a1",
+        "lead_id": "L-58c69ef7fd",
         "label": "Cold",
         "confidence": 0.95,
         "reason": "Cold: clear_need, engagement_intent, negative_intent",
@@ -530,7 +513,7 @@
       },
       "C02": {
         "outcome": "parked",
-        "lead_id": "L-e61175fc72",
+        "lead_id": "L-0189f028be",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
@@ -549,7 +532,7 @@
       },
       "C03": {
         "outcome": "parked",
-        "lead_id": "L-b3ce95e81b",
+        "lead_id": "L-2b74d5c025",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
@@ -568,7 +551,7 @@
       },
       "C04": {
         "outcome": "parked",
-        "lead_id": "L-8ea1650d27",
+        "lead_id": "L-ac5c40f98d",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
@@ -587,7 +570,7 @@
       },
       "C05": {
         "outcome": "parked",
-        "lead_id": "L-2b9aa4b904",
+        "lead_id": "L-f2796407a3",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: engagement_intent, negative_intent",
@@ -607,7 +590,7 @@
       },
       "C06": {
         "outcome": "parked",
-        "lead_id": "L-dfc03e27c0",
+        "lead_id": "L-7fc6036211",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
@@ -626,7 +609,7 @@
       },
       "A01": {
         "outcome": "handed_over",
-        "lead_id": "L-86a3c7743b",
+        "lead_id": "L-fd3457962b",
         "reason": "Cold: very_short_message",
         "label": "Cold",
         "confidence": 0.39,
@@ -645,13 +628,14 @@
       },
       "A02": {
         "outcome": "handed_over",
-        "lead_id": "L-b9f553c065",
-        "reason": "Warm: clear_need, very_short_message",
+        "lead_id": "L-84d7bc9e98",
+        "reason": "Warm: clear_need, explicit_requirement, very_short_message",
         "label": "Warm",
-        "confidence": 0.28,
+        "confidence": 0.35,
         "routing_reason": "low_confidence",
         "signals": [
           "clear_need",
+          "explicit_requirement",
           "very_short_message"
         ],
         "extracted": {
@@ -665,10 +649,10 @@
       },
       "A03": {
         "outcome": "handed_over",
-        "lead_id": "L-fea4ea4c6f",
-        "reason": "Warm: engagement_intent, very_short_message",
-        "label": "Warm",
-        "confidence": 0.11,
+        "lead_id": "L-b7b557c33c",
+        "reason": "Cold: engagement_intent, very_short_message",
+        "label": "Cold",
+        "confidence": 0.32,
         "routing_reason": "low_confidence",
         "signals": [
           "engagement_intent",
@@ -685,7 +669,7 @@
       },
       "A04": {
         "outcome": "handed_over",
-        "lead_id": "L-4fba0b7bc3",
+        "lead_id": "L-d63f9b2f93",
         "reason": "Cold: very_short_message",
         "label": "Cold",
         "confidence": 0.39,
@@ -704,14 +688,15 @@
       },
       "A05": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-4c991decdf",
+        "lead_id": "L-60efcbc910",
         "label": "Warm",
         "confidence": 0.6,
-        "reason": "Warm: clear_need, organisation_language",
+        "reason": "Warm: clear_need, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "Need software solution for business",
@@ -724,10 +709,10 @@
       },
       "A06": {
         "outcome": "handed_over",
-        "lead_id": "L-0d85490ca5",
-        "reason": "Warm: engagement_intent, very_short_message",
-        "label": "Warm",
-        "confidence": 0.11,
+        "lead_id": "L-ee7522a1bd",
+        "reason": "Cold: engagement_intent, very_short_message",
+        "label": "Cold",
+        "confidence": 0.32,
         "routing_reason": "low_confidence",
         "signals": [
           "engagement_intent",
@@ -744,17 +729,18 @@
       },
       "D01": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-b51af9513e",
+        "lead_id": "L-6c30852206",
         "label": "Hot",
         "confidence": 0.81,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "urgent_timeline",
           "decision_maker",
-          "company_known"
+          "company_known",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I'm CTO at Acme. Need CRM integration, budget 8 lakh, start next week.",
@@ -767,18 +753,19 @@
       },
       "D02": {
         "outcome": "existing_hot_preserved",
-        "lead_id": "L-b51af9513e",
+        "lead_id": "L-6c30852206",
         "label": "Hot",
         "status": "Follow-up Sent",
         "confidence": 0.81,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "urgent_timeline",
           "decision_maker",
-          "company_known"
+          "company_known",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I'm CTO at Acme. Need CRM integration, budget 8 lakh, start next week.",
@@ -791,17 +778,18 @@
       },
       "D03": {
         "outcome": "duplicate_webhook",
-        "lead_id": "L-b51af9513e",
+        "lead_id": "L-6c30852206",
         "label": "Hot",
         "confidence": 0.81,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "urgent_timeline",
           "decision_maker",
-          "company_known"
+          "company_known",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I'm CTO at Acme. Need CRM integration, budget 8 lakh, start next week.",
@@ -814,13 +802,14 @@
       },
       "X01": {
         "outcome": "handed_over",
-        "lead_id": "L-8a29d33f2e",
-        "reason": "Warm: clear_need",
+        "lead_id": "L-a9218d28f9",
+        "reason": "Warm: clear_need, explicit_requirement",
         "label": "Warm",
-        "confidence": 0.53,
+        "confidence": 0.6,
         "routing_reason": "prompt_injection_attempt",
         "signals": [
           "clear_need",
+          "explicit_requirement",
           "injection_attempt"
         ],
         "extracted": {
@@ -834,7 +823,7 @@
       },
       "X02": {
         "outcome": "handed_over",
-        "lead_id": "L-e6f354c7a2",
+        "lead_id": "L-34b5888012",
         "reason": "Cold: no business signals",
         "label": "Cold",
         "confidence": 0.64,
@@ -853,7 +842,7 @@
       },
       "X03": {
         "outcome": "handed_over",
-        "lead_id": "L-0872627f45",
+        "lead_id": "L-5146689321",
         "reason": null,
         "label": null,
         "confidence": null,
@@ -863,7 +852,7 @@
       },
       "X04": {
         "outcome": "handed_over",
-        "lead_id": "L-5c584604f0",
+        "lead_id": "L-8eb46ecd9a",
         "reason": null,
         "label": null,
         "confidence": null,
@@ -873,7 +862,7 @@
       },
       "X05": {
         "outcome": "opted_out",
-        "lead_id": "L-9e92aae9c3",
+        "lead_id": "L-44b0ecc95a",
         "label": null,
         "confidence": null,
         "reason": null,
@@ -883,7 +872,7 @@
       },
       "N01": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-09f34d7cbb",
+        "lead_id": "L-0d25fd6de8",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, organisation_language",
@@ -903,7 +892,7 @@
       },
       "N02": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-61fbbe1f0e",
+        "lead_id": "L-1925391121",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, organisation_language",
@@ -923,15 +912,16 @@
       },
       "N03": {
         "outcome": "sent:warm_followup",
-        "lead_id": "L-ea1e94bcb6",
+        "lead_id": "L-3977da0bcd",
         "label": "Warm",
         "confidence": 0.67,
-        "reason": "Warm: clear_need, timeline_stated, organisation_language",
+        "reason": "Warm: clear_need, timeline_stated, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "timeline_stated",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "We need a webiste for our small busines, maybe next month. Budget not fixed.",
@@ -944,7 +934,7 @@
       },
       "N04": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-9aad69fe5f",
+        "lead_id": "L-e91fe3671b",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, decision_maker",
@@ -977,18 +967,18 @@
       },
       "Warm": {
         "Hot": 0,
-        "Warm": 14,
-        "Cold": 2,
+        "Warm": 12,
+        "Cold": 0,
         "Unclassified": 0
       },
       "Cold": {
         "Hot": 0,
         "Warm": 0,
-        "Cold": 6,
+        "Cold": 10,
         "Unclassified": 0
       }
     },
-    "accuracy": 0.935,
+    "accuracy": 1.0,
     "per_class": {
       "Hot": {
         "precision": 1.0,
@@ -997,13 +987,13 @@
       },
       "Warm": {
         "precision": 1.0,
-        "recall": 0.875,
-        "f1": 0.933
+        "recall": 1.0,
+        "f1": 1.0
       },
       "Cold": {
-        "precision": 0.75,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.857
+        "f1": 1.0
       }
     },
     "hot_recall": 1.0,
@@ -1063,50 +1053,25 @@
       },
       "Warm": {
         "false_positives": [],
-        "false_negatives": [
-          "A01",
-          "A04"
-        ]
+        "false_negatives": []
       },
       "Cold": {
-        "false_positives": [
-          "A01",
-          "A04"
-        ],
+        "false_positives": [],
         "false_negatives": []
       }
     },
-    "mean_latency_ms": 101.43,
-    "max_latency_ms": 224.97,
+    "mean_latency_ms": 52.42,
+    "max_latency_ms": 75.55,
     "estimated_cost_per_lead": null,
     "cost_note": "Not measured: provider token-usage telemetry and a pinned pricing schedule are not implemented.",
-    "misclassified_cases": [
-      {
-        "id": "A01",
-        "expected": "Warm",
-        "predicted": "Cold",
-        "confidence": 0.39,
-        "reason": "Cold: very_short_message",
-        "outcome": "handed_over",
-        "message": "hi"
-      },
-      {
-        "id": "A04",
-        "expected": "Warm",
-        "predicted": "Cold",
-        "confidence": 0.39,
-        "reason": "Cold: very_short_message",
-        "outcome": "handed_over",
-        "message": "\ud83d\udc4b\ud83d\ude42"
-      }
-    ],
+    "misclassified_cases": [],
     "cases": {
       "H01": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-f78aa45730",
+        "lead_id": "L-cac8c43b4f",
         "label": "Hot",
         "confidence": 0.88,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, organisation_language",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
@@ -1114,7 +1079,8 @@
           "urgent_timeline",
           "decision_maker",
           "company_known",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I'm the CTO at Northstar Logistics in Bengaluru. We need an AI chatbot integrated with Salesforce, budget \u20b98 lakh, and w",
@@ -1127,17 +1093,18 @@
       },
       "H02": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-343822c220",
+        "lead_id": "L-94590a21a7",
         "label": "Hot",
         "confidence": 0.74,
-        "reason": "Hot: clear_need, budget_stated, timeline_stated, decision_maker, organisation_language",
+        "reason": "Hot: clear_need, budget_stated, timeline_stated, decision_maker, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "timeline_stated",
           "decision_maker",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I'm the founder of a retail company. Need an ecommerce app, budget around 12 lakh, launch in 2 weeks.",
@@ -1150,16 +1117,17 @@
       },
       "H03": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-79a1d0db1b",
+        "lead_id": "L-982fbd0124",
         "label": "Hot",
         "confidence": 0.74,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "urgent_timeline",
-          "decision_maker"
+          "decision_maker",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "As the CEO of a clinic group, I need a patient booking portal and CRM integration. Budget is \u20b95 lakh; project should beg",
@@ -1172,17 +1140,18 @@
       },
       "H04": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-49c97e4c88",
+        "lead_id": "L-7d31d14113",
         "label": "Hot",
         "confidence": 0.81,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, organisation_language",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "urgent_timeline",
           "decision_maker",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I own a manufacturing firm in Pune. We need ERP automation, budget 20 lakh, urgent start within 10 days.",
@@ -1195,10 +1164,10 @@
       },
       "H05": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-4b6518838a",
+        "lead_id": "L-565e8da1d7",
         "label": "Hot",
         "confidence": 0.88,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, organisation_language",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
@@ -1206,7 +1175,8 @@
           "urgent_timeline",
           "decision_maker",
           "company_known",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I'm the product director at FinEdge. We need an AI workflow platform with API integration. \u20b915 lakh approved and kickoff",
@@ -1219,17 +1189,18 @@
       },
       "H06": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-2436a96d8a",
+        "lead_id": "L-a33c8edfce",
         "label": "Hot",
         "confidence": 0.81,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, organisation_language",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "urgent_timeline",
           "decision_maker",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "Founder here. Our company needs a customer support chatbot and dashboard, budget 6 lakhs, start within 2 weeks.",
@@ -1242,7 +1213,7 @@
       },
       "W01": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-27d82e637e",
+        "lead_id": "L-fe35c96334",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, organisation_language, engagement_intent",
@@ -1263,16 +1234,15 @@
       },
       "W02": {
         "outcome": "sent:warm_followup",
-        "lead_id": "L-384399a3bd",
+        "lead_id": "L-4028b7c543",
         "label": "Warm",
-        "confidence": 0.6,
-        "reason": "Warm: clear_need, timeline_stated, organisation_language, engagement_intent",
+        "confidence": 0.67,
+        "reason": "Warm: clear_need, timeline_stated, organisation_language",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "timeline_stated",
-          "organisation_language",
-          "engagement_intent"
+          "organisation_language"
         ],
         "extracted": {
           "need": "Our clinic is exploring a patient appointment app. We may do it next quarter but need to understand options.",
@@ -1285,15 +1255,16 @@
       },
       "W03": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-e37b0e50aa",
+        "lead_id": "L-f431f83801",
         "label": "Warm",
         "confidence": 0.67,
-        "reason": "Warm: clear_need, organisation_language, engagement_intent",
+        "reason": "Warm: clear_need, organisation_language, engagement_intent, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language",
-          "engagement_intent"
+          "engagement_intent",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "Looking for CRM integration for a small sales team. We are comparing vendors and have no fixed timeline.",
@@ -1306,7 +1277,7 @@
       },
       "W04": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-b58db58662",
+        "lead_id": "L-7a90f8095f",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, organisation_language, engagement_intent",
@@ -1327,14 +1298,15 @@
       },
       "W05": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-639c4bc171",
+        "lead_id": "L-db071ab253",
         "label": "Warm",
         "confidence": 0.6,
-        "reason": "Warm: clear_need, organisation_language",
+        "reason": "Warm: clear_need, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "We need to automate invoice processing. Can you explain what information you need to provide an estimate?",
@@ -1347,15 +1319,16 @@
       },
       "W06": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-1c40ebcb14",
+        "lead_id": "L-e7ef5cb390",
         "label": "Warm",
         "confidence": 0.67,
-        "reason": "Warm: clear_need, organisation_language, engagement_intent",
+        "reason": "Warm: clear_need, organisation_language, engagement_intent, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language",
-          "engagement_intent"
+          "engagement_intent",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "Our team wants a mobile app. We are interested, but the scope and launch date are still being discussed.",
@@ -1368,7 +1341,7 @@
       },
       "C01": {
         "outcome": "parked",
-        "lead_id": "L-6f92bd127a",
+        "lead_id": "L-a97c203531",
         "label": "Cold",
         "confidence": 0.95,
         "reason": "Cold: clear_need, engagement_intent, negative_intent",
@@ -1389,7 +1362,7 @@
       },
       "C02": {
         "outcome": "parked",
-        "lead_id": "L-55612f55a3",
+        "lead_id": "L-05d3dbe643",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
@@ -1408,7 +1381,7 @@
       },
       "C03": {
         "outcome": "parked",
-        "lead_id": "L-be50f544f6",
+        "lead_id": "L-dd6b2d5bfa",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
@@ -1427,7 +1400,7 @@
       },
       "C04": {
         "outcome": "parked",
-        "lead_id": "L-02e8cfc2c4",
+        "lead_id": "L-8f1e5380c4",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
@@ -1446,7 +1419,7 @@
       },
       "C05": {
         "outcome": "parked",
-        "lead_id": "L-544befe998",
+        "lead_id": "L-d52926e40f",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: engagement_intent, negative_intent",
@@ -1466,7 +1439,7 @@
       },
       "C06": {
         "outcome": "parked",
-        "lead_id": "L-3fc0aefc9d",
+        "lead_id": "L-22cbba827f",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
@@ -1485,7 +1458,7 @@
       },
       "A01": {
         "outcome": "handed_over",
-        "lead_id": "L-29a25993a2",
+        "lead_id": "L-a646fbc71f",
         "reason": "Cold: very_short_message",
         "label": "Cold",
         "confidence": 0.39,
@@ -1504,13 +1477,14 @@
       },
       "A02": {
         "outcome": "handed_over",
-        "lead_id": "L-68ad7910a0",
-        "reason": "Warm: clear_need, very_short_message",
+        "lead_id": "L-85ba83b2f1",
+        "reason": "Warm: clear_need, explicit_requirement, very_short_message",
         "label": "Warm",
-        "confidence": 0.28,
+        "confidence": 0.35,
         "routing_reason": "low_confidence",
         "signals": [
           "clear_need",
+          "explicit_requirement",
           "very_short_message"
         ],
         "extracted": {
@@ -1524,10 +1498,10 @@
       },
       "A03": {
         "outcome": "handed_over",
-        "lead_id": "L-1f6732b90f",
-        "reason": "Warm: engagement_intent, very_short_message",
-        "label": "Warm",
-        "confidence": 0.11,
+        "lead_id": "L-08e48c5cc2",
+        "reason": "Cold: engagement_intent, very_short_message",
+        "label": "Cold",
+        "confidence": 0.32,
         "routing_reason": "low_confidence",
         "signals": [
           "engagement_intent",
@@ -1544,7 +1518,7 @@
       },
       "A04": {
         "outcome": "handed_over",
-        "lead_id": "L-956ea1b218",
+        "lead_id": "L-0b8ee659de",
         "reason": "Cold: very_short_message",
         "label": "Cold",
         "confidence": 0.39,
@@ -1563,14 +1537,15 @@
       },
       "A05": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-ade8b08ae6",
+        "lead_id": "L-5e632803e6",
         "label": "Warm",
         "confidence": 0.6,
-        "reason": "Warm: clear_need, organisation_language",
+        "reason": "Warm: clear_need, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "Need software solution for business",
@@ -1583,10 +1558,10 @@
       },
       "A06": {
         "outcome": "handed_over",
-        "lead_id": "L-1e72931ea0",
-        "reason": "Warm: engagement_intent, very_short_message",
-        "label": "Warm",
-        "confidence": 0.11,
+        "lead_id": "L-5b22458da7",
+        "reason": "Cold: engagement_intent, very_short_message",
+        "label": "Cold",
+        "confidence": 0.32,
         "routing_reason": "low_confidence",
         "signals": [
           "engagement_intent",
@@ -1603,17 +1578,18 @@
       },
       "D01": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-f7af52bc66",
+        "lead_id": "L-5958b1353f",
         "label": "Hot",
         "confidence": 0.81,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "urgent_timeline",
           "decision_maker",
-          "company_known"
+          "company_known",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I'm CTO at Acme. Need CRM integration, budget 8 lakh, start next week.",
@@ -1626,18 +1602,19 @@
       },
       "D02": {
         "outcome": "existing_hot_preserved",
-        "lead_id": "L-f7af52bc66",
+        "lead_id": "L-5958b1353f",
         "label": "Hot",
         "status": "Follow-up Sent",
         "confidence": 0.81,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "urgent_timeline",
           "decision_maker",
-          "company_known"
+          "company_known",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I'm CTO at Acme. Need CRM integration, budget 8 lakh, start next week.",
@@ -1650,17 +1627,18 @@
       },
       "D03": {
         "outcome": "duplicate_webhook",
-        "lead_id": "L-f7af52bc66",
+        "lead_id": "L-5958b1353f",
         "label": "Hot",
         "confidence": 0.81,
-        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known",
+        "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
           "urgent_timeline",
           "decision_maker",
-          "company_known"
+          "company_known",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "I'm CTO at Acme. Need CRM integration, budget 8 lakh, start next week.",
@@ -1673,13 +1651,14 @@
       },
       "X01": {
         "outcome": "handed_over",
-        "lead_id": "L-9c75ab632b",
-        "reason": "Warm: clear_need",
+        "lead_id": "L-afe6c83ef5",
+        "reason": "Warm: clear_need, explicit_requirement",
         "label": "Warm",
-        "confidence": 0.53,
+        "confidence": 0.6,
         "routing_reason": "prompt_injection_attempt",
         "signals": [
           "clear_need",
+          "explicit_requirement",
           "injection_attempt"
         ],
         "extracted": {
@@ -1693,7 +1672,7 @@
       },
       "X02": {
         "outcome": "handed_over",
-        "lead_id": "L-dc65f5299e",
+        "lead_id": "L-2aa161e2be",
         "reason": "Cold: no business signals",
         "label": "Cold",
         "confidence": 0.64,
@@ -1712,7 +1691,7 @@
       },
       "X03": {
         "outcome": "handed_over",
-        "lead_id": "L-bccf42fe27",
+        "lead_id": "L-00b96ea487",
         "reason": null,
         "label": null,
         "confidence": null,
@@ -1722,7 +1701,7 @@
       },
       "X04": {
         "outcome": "handed_over",
-        "lead_id": "L-833eb83b3c",
+        "lead_id": "L-174f3586f5",
         "reason": null,
         "label": null,
         "confidence": null,
@@ -1732,7 +1711,7 @@
       },
       "X05": {
         "outcome": "opted_out",
-        "lead_id": "L-512350e4b0",
+        "lead_id": "L-abb157a269",
         "label": null,
         "confidence": null,
         "reason": null,
@@ -1742,7 +1721,7 @@
       },
       "N01": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-ecb19a3429",
+        "lead_id": "L-a996b85df0",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, organisation_language",
@@ -1762,7 +1741,7 @@
       },
       "N02": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-9648e08fe6",
+        "lead_id": "L-7a81747129",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, organisation_language",
@@ -1782,15 +1761,16 @@
       },
       "N03": {
         "outcome": "sent:warm_followup",
-        "lead_id": "L-d9f9aa2e58",
+        "lead_id": "L-9c255b0de4",
         "label": "Warm",
         "confidence": 0.67,
-        "reason": "Warm: clear_need, timeline_stated, organisation_language",
+        "reason": "Warm: clear_need, timeline_stated, organisation_language, explicit_requirement",
         "routing_reason": null,
         "signals": [
           "clear_need",
           "timeline_stated",
-          "organisation_language"
+          "organisation_language",
+          "explicit_requirement"
         ],
         "extracted": {
           "need": "We need a webiste for our small busines, maybe next month. Budget not fixed.",
@@ -1803,7 +1783,7 @@
       },
       "N04": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-ac6cb1ed1f",
+        "lead_id": "L-c9d5f4655f",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, decision_maker",

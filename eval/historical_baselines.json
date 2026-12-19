@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "mock-heuristic-v1-legacy",
+      "model": "mock-heuristic-v1",
+      "label_set": "original_expected_labels",
+      "evaluated_labels": 31,
+      "accuracy": 0.677,
+      "hot_recall": 1.0,
+      "warm_recall": 0.375,
+      "warm_false_negatives": [
+        "W05",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "scope_note": "Historical summary only; no confusion matrix or per-class precision/recall was preserved."
+    },
+    {
+      "id": "mock-heuristic-v2-before-adjudication",
+      "model": "mock-heuristic-v2",
+      "label_set": "original_expected_labels",
+      "evaluated_labels": 31,
+      "accuracy": 0.839,
+      "confusion_matrix": {
+        "Hot": {"Hot": 9, "Warm": 0, "Cold": 0, "Unclassified": 0},
+        "Warm": {"Hot": 0, "Warm": 11, "Cold": 5, "Unclassified": 0},
+        "Cold": {"Hot": 0, "Warm": 0, "Cold": 6, "Unclassified": 0}
+      },
+      "per_class": {
+        "Hot": {"precision": 1.0, "recall": 1.0, "f1": 1.0},
+        "Warm": {"precision": 1.0, "recall": 0.688, "f1": 0.815},
+        "Cold": {"precision": 0.545, "recall": 1.0, "f1": 0.706}
+      },
+      "scope_note": "Immediately preceding evaluation on the original labels, before A01/A03/A04/A06 were adjudicated Cold."
+    }
+  ]
+}

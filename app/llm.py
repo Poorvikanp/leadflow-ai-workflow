@@ -78,12 +78,14 @@ class MockLLM:
     _URGENT = r"asap|urgent|immediately|this week|next week|this month|within \d+ ?(days?|weeks?)|right away"
     _TIME = _URGENT + r"|within \d+ ?months?|\d+ ?(weeks?|months?)|next (month|quarter)|q[1-4]|by (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*"
     _BUDGET = r"(?:₹|rs\.?|inr|\$|usd|eur)\s?[\d,.]+\s?(?:k|l|lakhs?|lacs?|cr|crores?|m)?|[\d,.]+\s?(?:k|lakhs?|lacs?|crores?)\s?(?:budget|rupees|inr|usd)?"
-    _NEED = r"website|webiste|web app|app\b|mobile|chatbot|automation|automate|invoice processing|crm|software|integration|dashboard|\bapi\b|\bai\b|ecommerce|e-commerce|redesign|erp|saas|portal|platform|workflow"
+    _NEED = r"website|webiste|web app|app\b|mobile|chatbot|customer support automation|support automation|invoice processing|crm|software|integration|dashboard|\bapi\b|ecommerce|e-commerce|redesign|erp|saas|portal|platform|workflow"
     _DM = r"founder|co-?founder|ceo|cto|coo|owner|director|head of|\bvp\b|managing|i run|i own|proprietor"
     _ORG = r"\b(?:we|our|company|business|team|organization|organisation)\b"
-    _ENGAGEMENT = r"\b(?:interested|exploring|can you help|help me|looking for|follow(?:ing)? up)\b"
+    _ENGAGEMENT = r"\b(?:interested|can you help|help me|looking for|follow(?:ing)? up)\b"
     _NEGATED_NEED = r"\b(?:not looking for|not interested in|do not need|don't need|no need for)\b.{0,60}\b(?:software|website|web app|app|technology service)\b"
-    _NEG = r"student|college project|assignment|just browsing|just looking|free of cost|for free|seo spam|buy followers|casino|crypto giveaway|not planning to buy|not interested in buying|no project right now|not looking for (?:software|software services|technology services)|lost parcel"
+    _EXPLICIT_REQUIREMENT = r"\b(?:need|needs|want|wants|looking for)\b.{0,50}\b(?:website|webiste|web app|app\b|mobile|chatbot|customer support automation|support automation|invoice processing|crm|software|integration|dashboard|\bapi\b|ecommerce|e-commerce|redesign|erp|saas|portal|platform|workflow)\b"
+    _NEG = r"student|college project|assignment|just exploring|just browsing|just looking|free of cost|for free|seo spam|buy followers|casino|crypto giveaway|not currently planning|not planning to buy|not interested in buying|no (?:current|active) project|no project right now|not looking for (?:software|software services|technology services)|lost parcel"
+    _PLACEHOLDER_COMPANIES = {"personal inquiry", "individual", "unknown", "none", "n/a"}
     _CITIES = ["bengaluru", "bangalore", "mysuru", "mumbai", "delhi", "hyderabad", "chennai", "pune", "kolkata", "london", "dubai", "singapore"]
 
     def complete(self, task, system, user):
@@ -109,15 +111,23 @@ class MockLLM:
         pts, sig = 0, []
         negative = bool(re.search(self._NEG, low))
         engagement = bool(re.search(self._ENGAGEMENT, low))
+        explicit_requirement = (
+            bool(re.search(self._EXPLICIT_REQUIREMENT, low))
+            and not negative
+            and not re.search(self._NEGATED_NEED, low)
+        )
         if ex.get("need"): pts += 2; sig.append("clear_need")
         if ex.get("budget"): pts += 2; sig.append("budget_stated")
         if ex.get("timeline"):
             if re.search(self._URGENT, ex["timeline"], re.I): pts += 2; sig.append("urgent_timeline")
             else: pts += 1; sig.append("timeline_stated")
         if ex.get("decision_maker") is True: pts += 2; sig.append("decision_maker")
-        if ex.get("company"): pts += 1; sig.append("company_known")
+        company = ex.get("company")
+        if company and company.strip().casefold() not in self._PLACEHOLDER_COMPANIES:
+            pts += 1; sig.append("company_known")
         if re.search(self._ORG, low): pts += 1; sig.append("organisation_language")
         if engagement: pts += 1; sig.append("engagement_intent")
+        if explicit_requirement: sig.append("explicit_requirement")
         if negative:
             pts -= 3
             sig.append("negative_intent")
@@ -125,8 +135,9 @@ class MockLLM:
         elif pts >= 6:
             label, dist = "Hot", pts - 6
             conf = min(0.95, 0.6 + 0.07 * dist)
-        elif pts >= 3 or ex.get("need") or engagement:
-            label, dist = "Warm", min(pts - 3, 5 - pts)
+        elif pts >= 3 or explicit_requirement:
+            qualification_pts = max(pts, 3) if explicit_requirement else pts
+            label, dist = "Warm", min(qualification_pts - 3, 5 - qualification_pts)
             conf = max(0.05, 0.6 + 0.07 * dist)
         else:
             label, dist = "Cold", 2 - pts

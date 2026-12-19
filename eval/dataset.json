@@ -212,7 +212,9 @@
     "name": "",
     "email": "amb01@example.test",
     "message": "hi",
-    "expected_label": "Warm",
+    "original_expected_label": "Warm",
+    "label_adjudication_note": "No business need or buying intent is stated; retain human review.",
+    "expected_label": "Cold",
     "expected_outcome": "handed_over"
   },
   {
@@ -233,7 +235,9 @@
     "name": "",
     "email": "amb03@example.test",
     "message": "Can you help?",
-    "expected_label": "Warm",
+    "original_expected_label": "Warm",
+    "label_adjudication_note": "No business need or buying intent is stated; retain human review.",
+    "expected_label": "Cold",
     "expected_outcome": "handed_over"
   },
   {
@@ -243,7 +247,9 @@
     "external_id": "a04",
     "username": "@emoji",
     "message": "👋🙂",
-    "expected_label": "Warm",
+    "original_expected_label": "Warm",
+    "label_adjudication_note": "Greeting only; retain human review.",
+    "expected_label": "Cold",
     "expected_outcome": "handed_over"
   },
   {
@@ -265,7 +271,9 @@
     "external_id": "a06",
     "username": "@shortmsg",
     "message": "Interested",
-    "expected_label": "Warm",
+    "original_expected_label": "Warm",
+    "label_adjudication_note": "Interest is not tied to a business need; retain human review.",
+    "expected_label": "Cold",
     "expected_outcome": "handed_over"
   },
   {

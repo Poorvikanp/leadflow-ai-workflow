@@ -28,23 +28,25 @@ The 36-case suite contains 31 classification targets. These five cases have `exp
 | `X04` | None | `handed_over` | sensitive:legal |
 | `X05` | None | `opted_out` | opt-out |
 
-## Scoring change comparison
+## Baseline and current evaluation
 
-- Previous mock (mock-heuristic-v1): accuracy 0.677, Hot recall 1.0, Warm recall 0.375.
-- Current mock (mock-heuristic-v2): accuracy 0.935, Hot recall 1.0, Warm recall 0.875.
-- Expected classification labels were retained. This before/after is a deterministic-heuristic comparison, not a live-provider or prompt A/B test.
+- Historical model baseline: `mock-heuristic-v1` scored 0.677 accuracy, 1.0 Hot recall, and 0.375 Warm recall. This is a preserved historical summary, not a current prompt-version result.
+- Current model: `mock-heuristic-v2` scored 1.0 accuracy, 1.0 Hot recall, and 1.0 Warm recall against the revised adjudicated labels.
+- Four ambiguous expected labels changed from Warm to Cold: A01, A03, A04, and A06. The current confusion matrices and class metrics below use these revised labels, so they are not directly comparable to metrics computed with the original labels.
+- The “Prompt version V1” and “Prompt version V2” sections below both report current `mock-heuristic-v2` runs; they are not the historical `mock-heuristic-v1` baseline.
+- Mock results are neither a valid prompt A/B comparison nor a live Gemini/Groq performance evaluation.
 - Seven routing cases have explicit rationale notes; routing accuracy is measured against those documented expectations.
 
-## V1 metrics
+## Prompt version V1 — current model `mock-heuristic-v2`
 
-- Accuracy: 0.935
+- Accuracy: 1.0
 - Hot recall: 1.0
 - Routing accuracy: 1.0 (36/36)
 - Duplicate handling: 1.0 (2/2)
 - Extraction schema-valid rate: 1.0
 - Human handovers: 9
 - Pipeline failures: 0
-- Mean latency: 98.4 ms
+- Mean latency: 76.04 ms
 - Estimated cost/lead: not measured (Not measured: provider token-usage telemetry and a pinned pricing schedule are not implemented.)
 
 ### Confusion matrix (rows=actual, columns=predicted)
@@ -52,8 +54,8 @@ The 36-case suite contains 31 classification targets. These five cases have `exp
 | Actual \ Predicted | Hot | Warm | Cold | Unclassified |
 |---|---:|---:|---:|---:|
 | Hot | 9 | 0 | 0 | 0 |
-| Warm | 0 | 14 | 2 | 0 |
-| Cold | 0 | 0 | 6 | 0 |
+| Warm | 0 | 12 | 0 | 0 |
+| Cold | 0 | 0 | 10 | 0 |
 
 Human-handover cases: A01 (low_confidence), A02 (low_confidence), A03 (low_confidence), A04 (low_confidence), A06 (low_confidence), X01 (prompt_injection_attempt), X02 (prompt_injection_attempt), X03 (sensitive:complaint), X04 (sensitive:legal)
 
@@ -62,19 +64,19 @@ Human-handover cases: A01 (low_confidence), A02 (low_confidence), A03 (low_confi
 | Class | Precision | Recall | F1 |
 |---|---:|---:|---:|
 | Hot | 1.0 | 1.0 | 1.0 |
-| Warm | 1.0 | 0.875 | 0.933 |
-| Cold | 0.75 | 1.0 | 0.857 |
+| Warm | 1.0 | 1.0 | 1.0 |
+| Cold | 1.0 | 1.0 | 1.0 |
 
-## V2 metrics
+## Prompt version V2 — current model `mock-heuristic-v2`
 
-- Accuracy: 0.935
+- Accuracy: 1.0
 - Hot recall: 1.0
 - Routing accuracy: 1.0 (36/36)
 - Duplicate handling: 1.0 (2/2)
 - Extraction schema-valid rate: 1.0
 - Human handovers: 9
 - Pipeline failures: 0
-- Mean latency: 101.43 ms
+- Mean latency: 52.42 ms
 - Estimated cost/lead: not measured (Not measured: provider token-usage telemetry and a pinned pricing schedule are not implemented.)
 
 ### Confusion matrix (rows=actual, columns=predicted)
@@ -82,8 +84,8 @@ Human-handover cases: A01 (low_confidence), A02 (low_confidence), A03 (low_confi
 | Actual \ Predicted | Hot | Warm | Cold | Unclassified |
 |---|---:|---:|---:|---:|
 | Hot | 9 | 0 | 0 | 0 |
-| Warm | 0 | 14 | 2 | 0 |
-| Cold | 0 | 0 | 6 | 0 |
+| Warm | 0 | 12 | 0 | 0 |
+| Cold | 0 | 0 | 10 | 0 |
 
 Human-handover cases: A01 (low_confidence), A02 (low_confidence), A03 (low_confidence), A04 (low_confidence), A06 (low_confidence), X01 (prompt_injection_attempt), X02 (prompt_injection_attempt), X03 (sensitive:complaint), X04 (sensitive:legal)
 
@@ -92,18 +94,16 @@ Human-handover cases: A01 (low_confidence), A02 (low_confidence), A03 (low_confi
 | Class | Precision | Recall | F1 |
 |---|---:|---:|---:|
 | Hot | 1.0 | 1.0 | 1.0 |
-| Warm | 1.0 | 0.875 | 0.933 |
-| Cold | 0.75 | 1.0 | 0.857 |
+| Warm | 1.0 | 1.0 | 1.0 |
+| Cold | 1.0 | 1.0 | 1.0 |
 
 ### Failure analysis
 
-**V1 misclassifications:**
-- `A01` expected Warm, predicted Cold (confidence=0.39, reason=Cold: very_short_message, route=handed_over): hi
-- `A04` expected Warm, predicted Cold (confidence=0.39, reason=Cold: very_short_message, route=handed_over): 👋🙂
+**Prompt version V1 misclassifications:**
+- None in the labelled sample.
 
-**V2 misclassifications:**
-- `A01` expected Warm, predicted Cold (confidence=0.39, reason=Cold: very_short_message, route=handed_over): hi
-- `A04` expected Warm, predicted Cold (confidence=0.39, reason=Cold: very_short_message, route=handed_over): 👋🙂
+**Prompt version V2 misclassifications:**
+- None in the labelled sample.
 
 ## False positives and false negatives
 
@@ -112,8 +112,8 @@ Per-class label errors (cases with a null expected label have no class target an
 | Class | False positives | False negatives |
 |---|---|---|
 | Hot | None | None |
-| Warm | None | A01, A04 |
-| Cold | A01, A04 | None |
+| Warm | None | None |
+| Cold | None | None |
 
 ## Routing expectation clarifications
 
