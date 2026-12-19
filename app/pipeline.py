@@ -2,7 +2,9 @@
 LLM does extraction + scoring only. Everything else (identity, status flow, idempotency,
 rate limits, opt-out, routing, templates) is deterministic code."""
 import json
+from contextlib import contextmanager
 from pathlib import Path
+from threading import Lock
 
 from . import guards
 from .db import Database
@@ -14,6 +16,29 @@ from .templates import render
 
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
 m = guards.mask_pii
+_PROCESSING_LOCKS = {}
+_PROCESSING_LOCKS_GUARD = Lock()
+
+
+@contextmanager
+def _lock_lead_processing(lead_id):
+    with _PROCESSING_LOCKS_GUARD:
+        entry = _PROCESSING_LOCKS.get(lead_id)
+        if entry is None:
+            lock, references = Lock(), 0
+        else:
+            lock, references = entry
+        _PROCESSING_LOCKS[lead_id] = (lock, references + 1)
+    try:
+        with lock:
+            yield
+    finally:
+        with _PROCESSING_LOCKS_GUARD:
+            lock, references = _PROCESSING_LOCKS[lead_id]
+            if references == 1:
+                del _PROCESSING_LOCKS[lead_id]
+            else:
+                _PROCESSING_LOCKS[lead_id] = (lock, references - 1)
 
 
 class SimulatedSender:
@@ -88,7 +113,8 @@ def process_lead(db: Database, llm: LLM, lead: NormalizedLead, cfg, sender=None)
         identity = _upsert(db, lead, key)
         if identity is None:
             return {"outcome": "duplicate_webhook", "lead_id": db.idempotency_lead(key)}
-        return _run(db, llm, lead, key, sender, cfg, identity)
+        with _lock_lead_processing(identity[0]):
+            return _run(db, llm, lead, key, sender, cfg, identity)
     except Exception as e:                                  # CRM/unknown failure: queue + allow replay
         db.release_idempotency(key)
         db.push_error(identity[0] if identity else None, "pipeline",

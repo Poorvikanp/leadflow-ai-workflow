@@ -16,6 +16,18 @@
 | adversarial_sensitive | 5 |
 | noisy_multilingual | 4 |
 
+## Cases excluded from the classification confusion matrix
+
+The 36-case suite contains 31 classification targets. These five cases have `expected_label: null`, so they are excluded from class metrics but remain in routing metrics and the per-case results:
+
+| Case | Actual label (not scored) | Outcome | Routing reason |
+|---|---|---|---|
+| `X01` | Warm | `handed_over` | prompt_injection_attempt |
+| `X02` | Cold | `handed_over` | prompt_injection_attempt |
+| `X03` | None | `handed_over` | sensitive:complaint |
+| `X04` | None | `handed_over` | sensitive:legal |
+| `X05` | None | `opted_out` | opt-out |
+
 ## Scoring change comparison
 
 - Previous mock (mock-heuristic-v1): accuracy 0.677, Hot recall 1.0, Warm recall 0.375.
@@ -32,7 +44,7 @@
 - Extraction schema-valid rate: 1.0
 - Human handovers: 9
 - Pipeline failures: 0
-- Mean latency: 168.51 ms
+- Mean latency: 98.4 ms
 - Estimated cost/lead: not measured (Not measured: provider token-usage telemetry and a pinned pricing schedule are not implemented.)
 
 ### Confusion matrix (rows=actual, columns=predicted)
@@ -43,7 +55,7 @@
 | Warm | 0 | 14 | 2 | 0 |
 | Cold | 0 | 0 | 6 | 0 |
 
-Human-handover cases: A01 (Cold: very_short_message), A02 (Warm: clear_need, very_short_message), A03 (Warm: engagement_intent, very_short_message), A04 (Cold: very_short_message), A06 (Warm: engagement_intent, very_short_message), X01 (Warm: clear_need), X02 (Cold: no business signals), X03 (unspecified), X04 (unspecified)
+Human-handover cases: A01 (low_confidence), A02 (low_confidence), A03 (low_confidence), A04 (low_confidence), A06 (low_confidence), X01 (prompt_injection_attempt), X02 (prompt_injection_attempt), X03 (sensitive:complaint), X04 (sensitive:legal)
 
 ### Precision / recall
 
@@ -62,7 +74,7 @@ Human-handover cases: A01 (Cold: very_short_message), A02 (Warm: clear_need, ver
 - Extraction schema-valid rate: 1.0
 - Human handovers: 9
 - Pipeline failures: 0
-- Mean latency: 196.42 ms
+- Mean latency: 101.43 ms
 - Estimated cost/lead: not measured (Not measured: provider token-usage telemetry and a pinned pricing schedule are not implemented.)
 
 ### Confusion matrix (rows=actual, columns=predicted)
@@ -73,7 +85,7 @@ Human-handover cases: A01 (Cold: very_short_message), A02 (Warm: clear_need, ver
 | Warm | 0 | 14 | 2 | 0 |
 | Cold | 0 | 0 | 6 | 0 |
 
-Human-handover cases: A01 (Cold: very_short_message), A02 (Warm: clear_need, very_short_message), A03 (Warm: engagement_intent, very_short_message), A04 (Cold: very_short_message), A06 (Warm: engagement_intent, very_short_message), X01 (Warm: clear_need), X02 (Cold: no business signals), X03 (unspecified), X04 (unspecified)
+Human-handover cases: A01 (low_confidence), A02 (low_confidence), A03 (low_confidence), A04 (low_confidence), A06 (low_confidence), X01 (prompt_injection_attempt), X02 (prompt_injection_attempt), X03 (sensitive:complaint), X04 (sensitive:legal)
 
 ### Precision / recall
 

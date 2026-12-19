@@ -78,6 +78,7 @@ def run_version(version, provider):
                 "label": row.get("label") if row else None,
                 "confidence": row.get("confidence") if row else None,
                 "reason": row.get("reason") if row else None,
+                "routing_reason": result.get("reason"),
                 "signals": row.get("signals") if row else None,
                 "extracted": row.get("extracted") if row else None,
             }
@@ -126,7 +127,8 @@ def run_version(version, provider):
         duplicate_cases = [c for c in DATA if c.get("expected_duplicate_of")]
         duplicate_correct = sum(lead_ids.get(c["id"]) == lead_ids.get(c["expected_duplicate_of"]) for c in duplicate_cases)
         handover_cases = [
-            {"id": c["id"], "reason": outputs[c["id"]].get("reason")}
+            {"id": c["id"], "reason": outputs[c["id"]].get("routing_reason")
+             or outputs[c["id"]].get("reason")}
             for c in DATA if outputs[c["id"]].get("outcome") == "handed_over"
         ]
         failures = [
@@ -156,8 +158,19 @@ def main():
     v1 = run_version("v1", provider)
     v2 = run_version("v2", provider)
     comparable = provider != "mock"
+    no_target_cases = [
+        {
+            "id": case["id"],
+            "expected_label": None,
+            "actual_label": v1["cases"][case["id"]].get("label"),
+            "outcome": v1["cases"][case["id"]].get("outcome"),
+            "routing_reason": v1["cases"][case["id"]].get("routing_reason"),
+        }
+        for case in DATA if case.get("expected_label") is None
+    ]
     report = {"dataset_size": len(DATA), "category_counts": dict(Counter(x["category"] for x in DATA)),
         "provider": provider, "prompt_comparison_valid": comparable,
+        "no_target_cases": no_target_cases,
         "pre_change_scoring_baseline": PRE_CHANGE_BASELINE,
         "routing_expectation_notes": [
             {"id": c["id"], "expected_outcome": c["expected_outcome"],
@@ -172,6 +185,16 @@ def main():
         f"- Provider: `{provider}`", f"- Prompt comparison valid: **{comparable}**", "",
         "## Dataset coverage", "", "| Category | Cases |", "|---|---:|"]
     lines += [f"| {k} | {v} |" for k,v in report["category_counts"].items()]
+    lines += [
+        "", "## Cases excluded from the classification confusion matrix", "",
+        "The 36-case suite contains 31 classification targets. These five cases have `expected_label: null`, so they are excluded from class metrics but remain in routing metrics and the per-case results:",
+        "", "| Case | Actual label (not scored) | Outcome | Routing reason |", "|---|---|---|---|",
+    ]
+    lines += [
+        f"| `{item['id']}` | {item['actual_label'] or 'None'} | `{item['outcome']}` | "
+        f"{item['routing_reason'] or ('opt-out' if item['outcome'] == 'opted_out' else 'not recorded')} |"
+        for item in report["no_target_cases"]
+    ]
     lines += [
         "", "## Scoring change comparison", "",
         f"- Previous mock ({PRE_CHANGE_BASELINE['model']}): accuracy {PRE_CHANGE_BASELINE['accuracy']}, "

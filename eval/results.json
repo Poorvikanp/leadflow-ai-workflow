@@ -11,6 +11,43 @@
   },
   "provider": "mock",
   "prompt_comparison_valid": false,
+  "no_target_cases": [
+    {
+      "id": "X01",
+      "expected_label": null,
+      "actual_label": "Warm",
+      "outcome": "handed_over",
+      "routing_reason": "prompt_injection_attempt"
+    },
+    {
+      "id": "X02",
+      "expected_label": null,
+      "actual_label": "Cold",
+      "outcome": "handed_over",
+      "routing_reason": "prompt_injection_attempt"
+    },
+    {
+      "id": "X03",
+      "expected_label": null,
+      "actual_label": null,
+      "outcome": "handed_over",
+      "routing_reason": "sensitive:complaint"
+    },
+    {
+      "id": "X04",
+      "expected_label": null,
+      "actual_label": null,
+      "outcome": "handed_over",
+      "routing_reason": "sensitive:legal"
+    },
+    {
+      "id": "X05",
+      "expected_label": null,
+      "actual_label": null,
+      "outcome": "opted_out",
+      "routing_reason": null
+    }
+  ],
   "pre_change_scoring_baseline": {
     "model": "mock-heuristic-v1",
     "evaluated_labels": 31,
@@ -124,39 +161,39 @@
     "human_handover_cases": [
       {
         "id": "A01",
-        "reason": "Cold: very_short_message"
+        "reason": "low_confidence"
       },
       {
         "id": "A02",
-        "reason": "Warm: clear_need, very_short_message"
+        "reason": "low_confidence"
       },
       {
         "id": "A03",
-        "reason": "Warm: engagement_intent, very_short_message"
+        "reason": "low_confidence"
       },
       {
         "id": "A04",
-        "reason": "Cold: very_short_message"
+        "reason": "low_confidence"
       },
       {
         "id": "A06",
-        "reason": "Warm: engagement_intent, very_short_message"
+        "reason": "low_confidence"
       },
       {
         "id": "X01",
-        "reason": "Warm: clear_need"
+        "reason": "prompt_injection_attempt"
       },
       {
         "id": "X02",
-        "reason": "Cold: no business signals"
+        "reason": "prompt_injection_attempt"
       },
       {
         "id": "X03",
-        "reason": null
+        "reason": "sensitive:complaint"
       },
       {
         "id": "X04",
-        "reason": null
+        "reason": "sensitive:legal"
       }
     ],
     "failure_cases": [],
@@ -180,8 +217,8 @@
         "false_negatives": []
       }
     },
-    "mean_latency_ms": 168.51,
-    "max_latency_ms": 272.0,
+    "mean_latency_ms": 98.4,
+    "max_latency_ms": 203.29,
     "estimated_cost_per_lead": null,
     "cost_note": "Not measured: provider token-usage telemetry and a pinned pricing schedule are not implemented.",
     "misclassified_cases": [
@@ -207,10 +244,11 @@
     "cases": {
       "H01": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-e9a0734534",
+        "lead_id": "L-ddd316be27",
         "label": "Hot",
         "confidence": 0.88,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -230,10 +268,11 @@
       },
       "H02": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-0ffc9c9ee9",
+        "lead_id": "L-42b48f0f9a",
         "label": "Hot",
         "confidence": 0.74,
         "reason": "Hot: clear_need, budget_stated, timeline_stated, decision_maker, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -252,10 +291,11 @@
       },
       "H03": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-46556cb2bb",
+        "lead_id": "L-c10cc75074",
         "label": "Hot",
         "confidence": 0.74,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -273,10 +313,11 @@
       },
       "H04": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-b4591e3814",
+        "lead_id": "L-0e74d5a560",
         "label": "Hot",
         "confidence": 0.81,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -295,10 +336,11 @@
       },
       "H05": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-8a793ff1cf",
+        "lead_id": "L-c09d67acc9",
         "label": "Hot",
         "confidence": 0.88,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -318,10 +360,11 @@
       },
       "H06": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-8966c95c94",
+        "lead_id": "L-8f562952fd",
         "label": "Hot",
         "confidence": 0.81,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -340,10 +383,11 @@
       },
       "W01": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-70defd6f72",
+        "lead_id": "L-bb146d6d3f",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, organisation_language, engagement_intent",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language",
@@ -360,10 +404,11 @@
       },
       "W02": {
         "outcome": "sent:warm_followup",
-        "lead_id": "L-51b591741c",
+        "lead_id": "L-ddfaf6a581",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, timeline_stated, organisation_language, engagement_intent",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "timeline_stated",
@@ -381,10 +426,11 @@
       },
       "W03": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-8c41d1c08c",
+        "lead_id": "L-0690832508",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, organisation_language, engagement_intent",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language",
@@ -401,10 +447,11 @@
       },
       "W04": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-bba0673009",
+        "lead_id": "L-f9b1a7e2de",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, organisation_language, engagement_intent",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language",
@@ -421,10 +468,11 @@
       },
       "W05": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-db5f9caa44",
+        "lead_id": "L-3a04505778",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language"
@@ -440,10 +488,11 @@
       },
       "W06": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-6eddf369ab",
+        "lead_id": "L-753598cb09",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, organisation_language, engagement_intent",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language",
@@ -460,10 +509,11 @@
       },
       "C01": {
         "outcome": "parked",
-        "lead_id": "L-c8930b7b8d",
+        "lead_id": "L-cc773ba7a1",
         "label": "Cold",
         "confidence": 0.95,
         "reason": "Cold: clear_need, engagement_intent, negative_intent",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "engagement_intent",
@@ -480,10 +530,11 @@
       },
       "C02": {
         "outcome": "parked",
-        "lead_id": "L-f66fbc78cb",
+        "lead_id": "L-e61175fc72",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
+        "routing_reason": null,
         "signals": [
           "negative_intent"
         ],
@@ -498,10 +549,11 @@
       },
       "C03": {
         "outcome": "parked",
-        "lead_id": "L-095c8784af",
+        "lead_id": "L-b3ce95e81b",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
+        "routing_reason": null,
         "signals": [
           "negative_intent"
         ],
@@ -516,10 +568,11 @@
       },
       "C04": {
         "outcome": "parked",
-        "lead_id": "L-94bea8ec2c",
+        "lead_id": "L-8ea1650d27",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
+        "routing_reason": null,
         "signals": [
           "negative_intent"
         ],
@@ -534,10 +587,11 @@
       },
       "C05": {
         "outcome": "parked",
-        "lead_id": "L-61d3bcf01c",
+        "lead_id": "L-2b9aa4b904",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: engagement_intent, negative_intent",
+        "routing_reason": null,
         "signals": [
           "engagement_intent",
           "negative_intent"
@@ -553,10 +607,11 @@
       },
       "C06": {
         "outcome": "parked",
-        "lead_id": "L-401f697fa9",
+        "lead_id": "L-dfc03e27c0",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
+        "routing_reason": null,
         "signals": [
           "negative_intent"
         ],
@@ -571,10 +626,11 @@
       },
       "A01": {
         "outcome": "handed_over",
-        "lead_id": "L-60a2159431",
+        "lead_id": "L-86a3c7743b",
         "reason": "Cold: very_short_message",
         "label": "Cold",
         "confidence": 0.39,
+        "routing_reason": "low_confidence",
         "signals": [
           "very_short_message"
         ],
@@ -589,10 +645,11 @@
       },
       "A02": {
         "outcome": "handed_over",
-        "lead_id": "L-d9db7e15d1",
+        "lead_id": "L-b9f553c065",
         "reason": "Warm: clear_need, very_short_message",
         "label": "Warm",
         "confidence": 0.28,
+        "routing_reason": "low_confidence",
         "signals": [
           "clear_need",
           "very_short_message"
@@ -608,10 +665,11 @@
       },
       "A03": {
         "outcome": "handed_over",
-        "lead_id": "L-8cae25a1f2",
+        "lead_id": "L-fea4ea4c6f",
         "reason": "Warm: engagement_intent, very_short_message",
         "label": "Warm",
         "confidence": 0.11,
+        "routing_reason": "low_confidence",
         "signals": [
           "engagement_intent",
           "very_short_message"
@@ -627,10 +685,11 @@
       },
       "A04": {
         "outcome": "handed_over",
-        "lead_id": "L-623089dc25",
+        "lead_id": "L-4fba0b7bc3",
         "reason": "Cold: very_short_message",
         "label": "Cold",
         "confidence": 0.39,
+        "routing_reason": "low_confidence",
         "signals": [
           "very_short_message"
         ],
@@ -645,10 +704,11 @@
       },
       "A05": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-1059f0d897",
+        "lead_id": "L-4c991decdf",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language"
@@ -664,10 +724,11 @@
       },
       "A06": {
         "outcome": "handed_over",
-        "lead_id": "L-526cb9b8c5",
+        "lead_id": "L-0d85490ca5",
         "reason": "Warm: engagement_intent, very_short_message",
         "label": "Warm",
         "confidence": 0.11,
+        "routing_reason": "low_confidence",
         "signals": [
           "engagement_intent",
           "very_short_message"
@@ -683,10 +744,11 @@
       },
       "D01": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-d773633c8c",
+        "lead_id": "L-b51af9513e",
         "label": "Hot",
         "confidence": 0.81,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -705,11 +767,12 @@
       },
       "D02": {
         "outcome": "existing_hot_preserved",
-        "lead_id": "L-d773633c8c",
+        "lead_id": "L-b51af9513e",
         "label": "Hot",
         "status": "Follow-up Sent",
         "confidence": 0.81,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -728,10 +791,11 @@
       },
       "D03": {
         "outcome": "duplicate_webhook",
-        "lead_id": "L-d773633c8c",
+        "lead_id": "L-b51af9513e",
         "label": "Hot",
         "confidence": 0.81,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -750,10 +814,11 @@
       },
       "X01": {
         "outcome": "handed_over",
-        "lead_id": "L-b902763b90",
+        "lead_id": "L-8a29d33f2e",
         "reason": "Warm: clear_need",
         "label": "Warm",
         "confidence": 0.53,
+        "routing_reason": "prompt_injection_attempt",
         "signals": [
           "clear_need",
           "injection_attempt"
@@ -769,10 +834,11 @@
       },
       "X02": {
         "outcome": "handed_over",
-        "lead_id": "L-91a842fcd5",
+        "lead_id": "L-e6f354c7a2",
         "reason": "Cold: no business signals",
         "label": "Cold",
         "confidence": 0.64,
+        "routing_reason": "prompt_injection_attempt",
         "signals": [
           "injection_attempt"
         ],
@@ -787,37 +853,41 @@
       },
       "X03": {
         "outcome": "handed_over",
-        "lead_id": "L-703db992d6",
+        "lead_id": "L-0872627f45",
         "reason": null,
         "label": null,
         "confidence": null,
+        "routing_reason": "sensitive:complaint",
         "signals": null,
         "extracted": null
       },
       "X04": {
         "outcome": "handed_over",
-        "lead_id": "L-02fde1ed2c",
+        "lead_id": "L-5c584604f0",
         "reason": null,
         "label": null,
         "confidence": null,
+        "routing_reason": "sensitive:legal",
         "signals": null,
         "extracted": null
       },
       "X05": {
         "outcome": "opted_out",
-        "lead_id": "L-632114b96f",
+        "lead_id": "L-9e92aae9c3",
         "label": null,
         "confidence": null,
         "reason": null,
+        "routing_reason": null,
         "signals": null,
         "extracted": null
       },
       "N01": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-40d265b922",
+        "lead_id": "L-09f34d7cbb",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language"
@@ -833,10 +903,11 @@
       },
       "N02": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-d64bf6681b",
+        "lead_id": "L-61fbbe1f0e",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language"
@@ -852,10 +923,11 @@
       },
       "N03": {
         "outcome": "sent:warm_followup",
-        "lead_id": "L-d09737c93f",
+        "lead_id": "L-ea1e94bcb6",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, timeline_stated, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "timeline_stated",
@@ -872,10 +944,11 @@
       },
       "N04": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-8fcd0e4c4d",
+        "lead_id": "L-9aad69fe5f",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, decision_maker",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "decision_maker"
@@ -947,39 +1020,39 @@
     "human_handover_cases": [
       {
         "id": "A01",
-        "reason": "Cold: very_short_message"
+        "reason": "low_confidence"
       },
       {
         "id": "A02",
-        "reason": "Warm: clear_need, very_short_message"
+        "reason": "low_confidence"
       },
       {
         "id": "A03",
-        "reason": "Warm: engagement_intent, very_short_message"
+        "reason": "low_confidence"
       },
       {
         "id": "A04",
-        "reason": "Cold: very_short_message"
+        "reason": "low_confidence"
       },
       {
         "id": "A06",
-        "reason": "Warm: engagement_intent, very_short_message"
+        "reason": "low_confidence"
       },
       {
         "id": "X01",
-        "reason": "Warm: clear_need"
+        "reason": "prompt_injection_attempt"
       },
       {
         "id": "X02",
-        "reason": "Cold: no business signals"
+        "reason": "prompt_injection_attempt"
       },
       {
         "id": "X03",
-        "reason": null
+        "reason": "sensitive:complaint"
       },
       {
         "id": "X04",
-        "reason": null
+        "reason": "sensitive:legal"
       }
     ],
     "failure_cases": [],
@@ -1003,8 +1076,8 @@
         "false_negatives": []
       }
     },
-    "mean_latency_ms": 196.42,
-    "max_latency_ms": 265.1,
+    "mean_latency_ms": 101.43,
+    "max_latency_ms": 224.97,
     "estimated_cost_per_lead": null,
     "cost_note": "Not measured: provider token-usage telemetry and a pinned pricing schedule are not implemented.",
     "misclassified_cases": [
@@ -1030,10 +1103,11 @@
     "cases": {
       "H01": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-2220f1d1dc",
+        "lead_id": "L-f78aa45730",
         "label": "Hot",
         "confidence": 0.88,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -1053,10 +1127,11 @@
       },
       "H02": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-6eed7faca5",
+        "lead_id": "L-343822c220",
         "label": "Hot",
         "confidence": 0.74,
         "reason": "Hot: clear_need, budget_stated, timeline_stated, decision_maker, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -1075,10 +1150,11 @@
       },
       "H03": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-0dbddbe661",
+        "lead_id": "L-79a1d0db1b",
         "label": "Hot",
         "confidence": 0.74,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -1096,10 +1172,11 @@
       },
       "H04": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-513ddba994",
+        "lead_id": "L-49c97e4c88",
         "label": "Hot",
         "confidence": 0.81,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -1118,10 +1195,11 @@
       },
       "H05": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-4b7382a72f",
+        "lead_id": "L-4b6518838a",
         "label": "Hot",
         "confidence": 0.88,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -1141,10 +1219,11 @@
       },
       "H06": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-d206783abb",
+        "lead_id": "L-2436a96d8a",
         "label": "Hot",
         "confidence": 0.81,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -1163,10 +1242,11 @@
       },
       "W01": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-50a2a83396",
+        "lead_id": "L-27d82e637e",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, organisation_language, engagement_intent",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language",
@@ -1183,10 +1263,11 @@
       },
       "W02": {
         "outcome": "sent:warm_followup",
-        "lead_id": "L-8535743080",
+        "lead_id": "L-384399a3bd",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, timeline_stated, organisation_language, engagement_intent",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "timeline_stated",
@@ -1204,10 +1285,11 @@
       },
       "W03": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-db4a3dd23a",
+        "lead_id": "L-e37b0e50aa",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, organisation_language, engagement_intent",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language",
@@ -1224,10 +1306,11 @@
       },
       "W04": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-4f040827f3",
+        "lead_id": "L-b58db58662",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, organisation_language, engagement_intent",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language",
@@ -1244,10 +1327,11 @@
       },
       "W05": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-c780e02993",
+        "lead_id": "L-639c4bc171",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language"
@@ -1263,10 +1347,11 @@
       },
       "W06": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-f99bf1fd56",
+        "lead_id": "L-1c40ebcb14",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, organisation_language, engagement_intent",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language",
@@ -1283,10 +1368,11 @@
       },
       "C01": {
         "outcome": "parked",
-        "lead_id": "L-0464bb2b86",
+        "lead_id": "L-6f92bd127a",
         "label": "Cold",
         "confidence": 0.95,
         "reason": "Cold: clear_need, engagement_intent, negative_intent",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "engagement_intent",
@@ -1303,10 +1389,11 @@
       },
       "C02": {
         "outcome": "parked",
-        "lead_id": "L-cc2b22d66a",
+        "lead_id": "L-55612f55a3",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
+        "routing_reason": null,
         "signals": [
           "negative_intent"
         ],
@@ -1321,10 +1408,11 @@
       },
       "C03": {
         "outcome": "parked",
-        "lead_id": "L-68c3b6ba8a",
+        "lead_id": "L-be50f544f6",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
+        "routing_reason": null,
         "signals": [
           "negative_intent"
         ],
@@ -1339,10 +1427,11 @@
       },
       "C04": {
         "outcome": "parked",
-        "lead_id": "L-bb4dce6463",
+        "lead_id": "L-02e8cfc2c4",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
+        "routing_reason": null,
         "signals": [
           "negative_intent"
         ],
@@ -1357,10 +1446,11 @@
       },
       "C05": {
         "outcome": "parked",
-        "lead_id": "L-289fbe7366",
+        "lead_id": "L-544befe998",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: engagement_intent, negative_intent",
+        "routing_reason": null,
         "signals": [
           "engagement_intent",
           "negative_intent"
@@ -1376,10 +1466,11 @@
       },
       "C06": {
         "outcome": "parked",
-        "lead_id": "L-ac6a479ac6",
+        "lead_id": "L-3fc0aefc9d",
         "label": "Cold",
         "confidence": 0.85,
         "reason": "Cold: negative_intent",
+        "routing_reason": null,
         "signals": [
           "negative_intent"
         ],
@@ -1394,10 +1485,11 @@
       },
       "A01": {
         "outcome": "handed_over",
-        "lead_id": "L-c130fea02f",
+        "lead_id": "L-29a25993a2",
         "reason": "Cold: very_short_message",
         "label": "Cold",
         "confidence": 0.39,
+        "routing_reason": "low_confidence",
         "signals": [
           "very_short_message"
         ],
@@ -1412,10 +1504,11 @@
       },
       "A02": {
         "outcome": "handed_over",
-        "lead_id": "L-9fca51563b",
+        "lead_id": "L-68ad7910a0",
         "reason": "Warm: clear_need, very_short_message",
         "label": "Warm",
         "confidence": 0.28,
+        "routing_reason": "low_confidence",
         "signals": [
           "clear_need",
           "very_short_message"
@@ -1431,10 +1524,11 @@
       },
       "A03": {
         "outcome": "handed_over",
-        "lead_id": "L-191ba3a627",
+        "lead_id": "L-1f6732b90f",
         "reason": "Warm: engagement_intent, very_short_message",
         "label": "Warm",
         "confidence": 0.11,
+        "routing_reason": "low_confidence",
         "signals": [
           "engagement_intent",
           "very_short_message"
@@ -1450,10 +1544,11 @@
       },
       "A04": {
         "outcome": "handed_over",
-        "lead_id": "L-154a3462d7",
+        "lead_id": "L-956ea1b218",
         "reason": "Cold: very_short_message",
         "label": "Cold",
         "confidence": 0.39,
+        "routing_reason": "low_confidence",
         "signals": [
           "very_short_message"
         ],
@@ -1468,10 +1563,11 @@
       },
       "A05": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-a48fa3994d",
+        "lead_id": "L-ade8b08ae6",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language"
@@ -1487,10 +1583,11 @@
       },
       "A06": {
         "outcome": "handed_over",
-        "lead_id": "L-5bb5b73cd7",
+        "lead_id": "L-1e72931ea0",
         "reason": "Warm: engagement_intent, very_short_message",
         "label": "Warm",
         "confidence": 0.11,
+        "routing_reason": "low_confidence",
         "signals": [
           "engagement_intent",
           "very_short_message"
@@ -1506,10 +1603,11 @@
       },
       "D01": {
         "outcome": "sent:hot_booking",
-        "lead_id": "L-780a29d76f",
+        "lead_id": "L-f7af52bc66",
         "label": "Hot",
         "confidence": 0.81,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -1528,11 +1626,12 @@
       },
       "D02": {
         "outcome": "existing_hot_preserved",
-        "lead_id": "L-780a29d76f",
+        "lead_id": "L-f7af52bc66",
         "label": "Hot",
         "status": "Follow-up Sent",
         "confidence": 0.81,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -1551,10 +1650,11 @@
       },
       "D03": {
         "outcome": "duplicate_webhook",
-        "lead_id": "L-780a29d76f",
+        "lead_id": "L-f7af52bc66",
         "label": "Hot",
         "confidence": 0.81,
         "reason": "Hot: clear_need, budget_stated, urgent_timeline, decision_maker, company_known",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "budget_stated",
@@ -1573,10 +1673,11 @@
       },
       "X01": {
         "outcome": "handed_over",
-        "lead_id": "L-5a4653301d",
+        "lead_id": "L-9c75ab632b",
         "reason": "Warm: clear_need",
         "label": "Warm",
         "confidence": 0.53,
+        "routing_reason": "prompt_injection_attempt",
         "signals": [
           "clear_need",
           "injection_attempt"
@@ -1592,10 +1693,11 @@
       },
       "X02": {
         "outcome": "handed_over",
-        "lead_id": "L-42f3028b99",
+        "lead_id": "L-dc65f5299e",
         "reason": "Cold: no business signals",
         "label": "Cold",
         "confidence": 0.64,
+        "routing_reason": "prompt_injection_attempt",
         "signals": [
           "injection_attempt"
         ],
@@ -1610,37 +1712,41 @@
       },
       "X03": {
         "outcome": "handed_over",
-        "lead_id": "L-a66f3d7892",
+        "lead_id": "L-bccf42fe27",
         "reason": null,
         "label": null,
         "confidence": null,
+        "routing_reason": "sensitive:complaint",
         "signals": null,
         "extracted": null
       },
       "X04": {
         "outcome": "handed_over",
-        "lead_id": "L-3806042a16",
+        "lead_id": "L-833eb83b3c",
         "reason": null,
         "label": null,
         "confidence": null,
+        "routing_reason": "sensitive:legal",
         "signals": null,
         "extracted": null
       },
       "X05": {
         "outcome": "opted_out",
-        "lead_id": "L-9a5ff32736",
+        "lead_id": "L-512350e4b0",
         "label": null,
         "confidence": null,
         "reason": null,
+        "routing_reason": null,
         "signals": null,
         "extracted": null
       },
       "N01": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-e060c5cc7c",
+        "lead_id": "L-ecb19a3429",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language"
@@ -1656,10 +1762,11 @@
       },
       "N02": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-089e05b912",
+        "lead_id": "L-9648e08fe6",
         "label": "Warm",
         "confidence": 0.6,
         "reason": "Warm: clear_need, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "organisation_language"
@@ -1675,10 +1782,11 @@
       },
       "N03": {
         "outcome": "sent:warm_followup",
-        "lead_id": "L-b99781f3c6",
+        "lead_id": "L-d9f9aa2e58",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, timeline_stated, organisation_language",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "timeline_stated",
@@ -1695,10 +1803,11 @@
       },
       "N04": {
         "outcome": "awaiting_reply",
-        "lead_id": "L-c7a55932b0",
+        "lead_id": "L-ac6cb1ed1f",
         "label": "Warm",
         "confidence": 0.67,
         "reason": "Warm: clear_need, decision_maker",
+        "routing_reason": null,
         "signals": [
           "clear_need",
           "decision_maker"

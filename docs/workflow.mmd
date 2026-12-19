@@ -4,13 +4,14 @@ flowchart TD
   C --> D{Atomic idempotency claim}
   D -->|Replay| Z[Return existing result]
   D -->|New event| E[Identity resolution + canonical merge + event archive]
-  E --> F[Rule pre-screen: opt-out, sensitive, injection]
+  E --> F[Rule pre-screen: opt-out/sensitive; tag injection]
   F -->|Opt-out| O[Opted-out: block all messages]
-  F -->|Sensitive / injection| H[Human handover]
-  F -->|Clear| G[LLM extraction + Pydantic validation / retry]
+  F -->|Sensitive request| H[Human handover]
+  F -->|Continue| G[LLM extraction + Pydantic validation / retry]
   G -->|Failure| Q[Error queue + human handover]
   G --> I[LLM score + confidence + signals]
-  I --> J{Deterministic routing guards}
+  I --> J{Injection and deterministic routing guards}
+  J -->|Injection attempt| H
   J -->|Low confidence / uncertain Cold| H
   J -->|Hot| K[Booking template]
   J -->|Warm| L[Follow-up / clarification template]

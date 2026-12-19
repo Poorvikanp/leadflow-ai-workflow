@@ -1,6 +1,6 @@
 # Runtime Validation Report
 
-**Generated:** 2026-12-19T04:48:04Z
+**Updated:** 2026-12-19T05:39:46Z
 
 **Target:** `D:\leadflow`
 
@@ -12,6 +12,7 @@
 |---|---|---:|---|
 | Startup | PASS | n/a | Uvicorn remained running during the checks; `/health` returned 200 before the server was stopped. |
 | Automated tests | PASS | 0 | `.\.venv\Scripts\python.exe -m pytest -q`: 48 passed, 0 failed; one Starlette/httpx deprecation warning. |
+| Same-identity concurrency | PASS | 0 | The previously intermittent regression is fixed by in-process per-lead serialization; the focused test passed 20/20 repeated runs. |
 | Live API flows | PASS | 0 | `/docs` 200; invalid webhook secret 401; both website and Instagram webhooks exercised. |
 | Restart persistence | PASS | 0 | Four leads remained after restarting Uvicorn against the same SQLite file; original lead retained Hot status, both sources, one booking message, and six audit entries. |
 | Duplicate replay | PASS | 0 | Original website event returned `duplicate_webhook` before and after restart; lead count stayed at four. |
@@ -50,3 +51,4 @@ overall: PASS — local application validation passed; public Render deployment 
 - Gemini and Groq credentials were absent, so no live provider call was made. Provider request/response, Pydantic validation, timeout, malformed-output, and failure handling were tested with mocked HTTP responses.
 - Render configuration was inspected against the current Blueprint and persistent-disk documentation, but the service and mounted disk were not created or remotely verified.
 - The Render design is one paid web instance with a 1 GB persistent disk and SQLite. It is not PostgreSQL or horizontally scalable.
+- The per-lead concurrency lock is process-local; the SQLite configuration must use one Uvicorn worker as documented in the README.
