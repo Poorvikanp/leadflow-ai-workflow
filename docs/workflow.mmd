@@ -1,0 +1,23 @@
+flowchart TD
+  A[Instagram-style webhook] --> C[Normalize to Lead schema]
+  B[Website-style webhook] --> C
+  C --> D{Atomic idempotency claim}
+  D -->|Replay| Z[Return existing result]
+  D -->|New event| E[Identity resolution + canonical merge + event archive]
+  E --> F[Rule pre-screen: opt-out, sensitive, injection]
+  F -->|Opt-out| O[Opted-out: block all messages]
+  F -->|Sensitive / injection| H[Human handover]
+  F -->|Clear| G[LLM extraction + Pydantic validation / retry]
+  G -->|Failure| Q[Error queue + human handover]
+  G --> I[LLM score + confidence + signals]
+  I --> J{Deterministic routing guards}
+  J -->|Low confidence / uncertain Cold| H
+  J -->|Hot| K[Booking template]
+  J -->|Warm| L[Follow-up / clarification template]
+  J -->|Clear Cold| M[Park / nurture]
+  K --> P[Atomic message reservation + consent check]
+  L --> P
+  M --> P
+  P -->|Allowed| N[Simulated sender + activity/audit]
+  P -->|Blocked / limit| H
+  H --> N

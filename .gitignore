@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+*.db
+*.sqlite
+*.sqlite3
+.coverage
+htmlcov/
+build/
+dist/
+*.log
+.github/modernize/.runtime/
+.DS_Store

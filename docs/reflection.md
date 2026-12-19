@@ -1,0 +1,5 @@
+# Reflection
+
+This prototype demonstrates a constrained lead workflow rather than a production CRM integration. Its strongest design choice is the separation of probabilistic language tasks (extracting and summarising qualification evidence) from deterministic controls (identity, idempotency, status transitions, opt-out, rate limits and routing). This makes the system easier to test and explain.
+
+The main limitations are the small synthetic dataset, heuristic offline mock, simulated delivery, basic identity matching and lack of real provider usage/cost telemetry. Prompt comparison is only valid when a real configured provider consumes both prompt versions; mock outputs must not be presented as that comparison. Before production, I would add provider-level observability and token accounting, stronger multilingual evaluation, human feedback capture, configurable CRM/email adapters, database migration management, authentication/authorization and a privacy review. Thresholds should be calibrated on representative labelled business data, with Hot recall monitored as a separate operational metric.
