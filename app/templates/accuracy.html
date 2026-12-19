@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Routing Agreement - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>AI Routing Agreement Report</h1>
+
+    <p class="muted">
+        This report measures agreement between each original AI prediction
+        and the final agent-corrected value. It is not independently verified
+        real-world accuracy. Unreviewed fields and fields without an original
+        classification are excluded.
+    </p>
+
+    <div class="layout">
+        <div class="card grow">
+            <h3>Reviewed tickets</h3>
+            <h2>{{ reviewed_tickets }}</h2>
+        </div>
+
+        <div class="card grow">
+            <h3>Reviewed field decisions</h3>
+            <h2>{{ total_field_reviews }}</h2>
+        </div>
+
+        <div class="card grow">
+            <h3>Overall agreement</h3>
+            <h2>
+                {% if overall_accuracy is not none %}
+                    {{ overall_accuracy }}%
+                {% else %}
+                    N/A
+                {% endif %}
+            </h2>
+        </div>
+    </div>
+
+    <h2>Field-wise evaluation</h2>
+
+    <div class="scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Reviewed</th>
+                    <th>Matches</th>
+                    <th>Corrected</th>
+                    <th>Agreement</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for name, item in [
+                    ('Category', category_metrics),
+                    ('Urgency', urgency_metrics),
+                    ('Queue', queue_metrics)
+                ] %}
+                <tr>
+                    <td>{{ name }}</td>
+                    <td>{{ item.reviewed }}</td>
+                    <td>{{ item.matches }}</td>
+                    <td>{{ item.corrected }}</td>
+                    <td>
+                        {% if item.accuracy is not none %}
+                            {{ item.accuracy }}%
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <p class="muted">
+        Agreement = reviewed decisions where the final agent-corrected value
+        matches the original AI prediction, divided by reviewed decisions
+        with an available original prediction. The reviewed ticket count
+        includes any ticket with at least one recorded correction.
+    </p>
+
+    <p>
+        <a href="/queues">← Back to queues</a>
+    </p>
+</div>
+{% endblock %}

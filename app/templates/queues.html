@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+{% block title %}Queues - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="layout">
+  <aside class="card side">
+    <h2>Queues</h2>
+<p><a href="/reports/accuracy">AI Routing Agreement Report</a></p>
+    <ul class="queue-list">
+      {% for q in queues %}
+        <li class="{{ 'active' if current and q.id == current.id }}">
+          <a href="/queues?queue={{ q.id }}">
+            {{ q.name }}
+            <span class="count">{{ counts.get(q.id, 0) }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <section class="card grow">
+    <h1>{{ current.name if current else 'Queues' }}</h1>
+
+    <p class="muted">
+      {{ tickets|length }} tickets shown.
+      {{ review_count }} require human review.
+    </p>
+
+    {% if tickets %}
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Ticket</th>
+            <th>Subject</th>
+            <th>Language</th>
+            <th>Category</th>
+            <th>Confidence</th>
+            <th>Urgency</th>
+            <th>Review</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+        {% for t in tickets %}
+          <tr>
+            <td><a href="/tickets/{{ t.id }}">{{ t.ticket_no }}</a></td>
+            <td>{{ t.subject }}</td>
+            <td>{{ t.language or 'Unknown' }} / {{ t.script or 'Unknown' }}</td>
+            <td>{{ t.category or 'Unknown' }}</td>
+            <td>
+              {{ "%.1f"|format((t.confidence or 0) * 100) }}%
+            </td>
+            <td>{{ t.urgency or 'Unknown' }}</td>
+            <td>
+              
+              {% set classification = classification_by_ticket.get(t.id) %}
+
+{% if not classification
+      or classification.cat_conf is none
+      or classification.cat_conf < 0.55
+      or classification.urg_conf is none
+      or classification.urg_conf < 0.55 %}
+    <span class="badge">Review required</span>
+{% else %}
+    <span class="badge">Threshold met</span>
+{% endif %}
+            </td>
+            <td><span class="badge">{{ t.status }}</span></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p class="muted">No tickets in this queue.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
