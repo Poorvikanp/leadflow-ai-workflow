@@ -10,7 +10,7 @@
 
 | Step | Status | Exit code | Evidence |
 |---|---|---:|---|
-| Startup | PASS | 0 | Uvicorn started on `127.0.0.1:8765`; `/health` returned 200. |
+| Startup | PASS | n/a | Uvicorn remained running during the checks; `/health` returned 200 before the server was stopped. |
 | Automated tests | PASS | 0 | `.\.venv\Scripts\python.exe -m pytest -q`: 48 passed, 0 failed; one Starlette/httpx deprecation warning. |
 | Live API flows | PASS | 0 | `/docs` 200; invalid webhook secret 401; both website and Instagram webhooks exercised. |
 | Restart persistence | PASS | 0 | Four leads remained after restarting Uvicorn against the same SQLite file; original lead retained Hot status, both sources, one booking message, and six audit entries. |
